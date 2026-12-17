@@ -194,7 +194,7 @@ const S={
 const save=(...ks)=>{for(const k of ks){try{localStorage.setItem(K[k],JSON.stringify(S[k]))}catch(e){}}};
 
 /* ---------- Sincronización con la hoja de Google ---------- */
-const SERVER_URL='';
+const SERVER_URL='https://script.google.com/macros/s/AKfycbytJVR0NadUgeSsU43WNGvhN3iqr1o5irwnlQWhxU0URK4kEqYfSw8qsc7LmJKjbRke/exec';
 const SERVER_KEY='MTswsmWM1ccgYf_XrOKORzem';
 const KQ='ibe-asis-cola-v1';
 let cola=load(KQ,[],Array.isArray),enviando=false,ultBajar=0,ultOk=0;
