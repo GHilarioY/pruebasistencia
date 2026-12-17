@@ -209,7 +209,7 @@ function syncTxt(){
 function subir(...rs){
  if(!SERVER_URL)return;
  for(const r of rs){const a=BY[r.code];if(!a)continue;cola.push({code:r.code,alumno:a.apellidos+', '+a.nombres,grado:G[a.grado].nombre,tipo:r.tipo,ts:r.ts,estado:r.estado,origen:r.origen,usuario:r.por,disp:DEV})}
- guardaCola();syncTxt();enviar();
+ guardaCola();syncTxt();setTimeout(enviar,0);
 }
 async function enviar(){
  if(!SERVER_URL||enviando||!cola.length)return;
@@ -323,6 +323,7 @@ function avisar(a,tipo,ts,estado){
  const{asunto,cuerpo}=correo(a,tipo,ts,estado);
  S.out.unshift({ts:Date.now(),to:a.email,code:a.code,asunto,cuerpo,bloq:!a.consent});
  S.out.length=Math.min(S.out.length,400);save('out');
+ if(a.consent){const q=cola.slice().reverse().find(x=>x.code===a.code&&x.tipo===tipo&&!x.correo);if(q){q.correo={asunto,cuerpo};q.para=a.email;guardaCola()}}
 }
 
 /* ---------- QR ---------- */
